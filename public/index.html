@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>C.U.S.T Lost &amp; Found Management</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <header class="app-header">
+    <div class="branding">
+      <img src="https://upload.wikimedia.org/wikipedia/en/d/dc/Capital_University_of_Science_%26_Technology_%28logo%29.png" alt="C.U.S.T Logo" class="logo" />
+      <div>
+        <h1>C.U.S.T Lost &amp; Found</h1>
+        <p class="tagline">Student Affairs Digital Recovery Desk</p>
+      </div>
+    </div>
+    <nav class="header-actions">
+      <button id="loginButton" class="primary">Staff Login</button>
+      <button id="logoutButton" class="secondary hidden">Logout</button>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <h2>Misplaced something on campus?</h2>
+      <p>Browse the catalog of items recovered by Student Affairs, submit an online claim, and pick up your belongings with ease.</p>
+      <div class="status-cards">
+        <div class="status-card">
+          <h3>Available</h3>
+          <p>Items ready to be claimed by rightful owners.</p>
+        </div>
+        <div class="status-card">
+          <h3>Claimed (Pending)</h3>
+          <p>Waiting for staff verification and pick-up scheduling.</p>
+        </div>
+        <div class="status-card">
+          <h3>Returned</h3>
+          <p>Successfully matched with their owners.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="filters" aria-label="Filter items">
+      <form id="filterForm" class="filter-grid">
+        <label>
+          Category
+          <select name="category" id="categoryFilter">
+            <option value="">All</option>
+            <option value="ID Card">ID Card</option>
+            <option value="Electronics">Electronics</option>
+            <option value="Clothing">Clothing</option>
+            <option value="Accessories">Accessories</option>
+            <option value="Books">Books</option>
+            <option value="Other">Other</option>
+          </select>
+        </label>
+        <label>
+          Status
+          <select name="status" id="statusFilter">
+            <option value="">Any</option>
+            <option value="available">Available</option>
+            <option value="claimed_pending">Claimed (Pending)</option>
+            <option value="returned">Returned</option>
+          </select>
+        </label>
+        <label>
+          Keywords
+          <input type="text" id="keywordFilter" placeholder="Search title or description" />
+        </label>
+        <label>
+          From Date
+          <input type="date" id="fromDateFilter" />
+        </label>
+        <label>
+          To Date
+          <input type="date" id="toDateFilter" />
+        </label>
+        <button type="submit" class="primary">Apply</button>
+        <button type="button" id="resetFilters" class="secondary">Reset</button>
+      </form>
+    </section>
+
+    <section class="items-section" aria-live="polite">
+      <div class="section-heading">
+        <h2>Recovered Items</h2>
+        <div class="heading-actions">
+          <span id="itemCount">0 items</span>
+          <button id="toggleAdminPanel" class="secondary hidden">Open Staff Console</button>
+        </div>
+      </div>
+      <div id="itemsGrid" class="items-grid"></div>
+      <p id="emptyState" class="empty-state hidden">No items found. Adjust filters or check back later.</p>
+    </section>
+
+    <section id="adminPanel" class="admin-panel hidden" aria-label="Staff console">
+      <div class="panel-header">
+        <h2>Staff Console</h2>
+        <button id="closeAdminPanel" class="icon-button" aria-label="Close staff console">&times;</button>
+      </div>
+      <div class="panel-body">
+        <div class="panel-column">
+          <h3>Post Found Item</h3>
+          <form id="itemForm" class="stacked-form">
+            <label>
+              Title
+              <input type="text" name="title" required />
+            </label>
+            <label>
+              Description
+              <textarea name="description" rows="4" required></textarea>
+            </label>
+            <label>
+              Category
+              <select name="category" required>
+                <option value="ID Card">ID Card</option>
+                <option value="Electronics">Electronics</option>
+                <option value="Clothing">Clothing</option>
+                <option value="Accessories">Accessories</option>
+                <option value="Books">Books</option>
+                <option value="Other">Other</option>
+              </select>
+            </label>
+            <label>
+              Found Date
+              <input type="date" name="foundDate" />
+            </label>
+            <fieldset>
+              <legend>Image Visibility</legend>
+              <label class="radio">
+                <input type="radio" name="visibility" value="blurred" checked />
+                Blurred preview (recommended for personal IDs)
+              </label>
+              <label class="radio">
+                <input type="radio" name="visibility" value="clear" />
+                Clear preview (phones, gadgets, etc.)
+              </label>
+            </fieldset>
+            <label class="file-upload">
+              Upload Image
+              <input type="file" name="image" accept="image/*" required />
+            </label>
+            <button type="submit" class="primary">Post Item</button>
+            <p class="help-text">Images are stored securely and blurred previews are generated in-browser to protect sensitive information.</p>
+          </form>
+        </div>
+        <div class="panel-column">
+          <h3>Incoming Claims</h3>
+          <div id="claimsList" class="claims-list" aria-live="polite"></div>
+        </div>
+        <div class="panel-column">
+          <h3>Activity &amp; Notifications</h3>
+          <div class="audit-block">
+            <h4>Recent Staff Actions</h4>
+            <ul id="auditLog"></ul>
+          </div>
+          <div class="audit-block">
+            <h4>Notification Queue</h4>
+            <ul id="notificationLog"></ul>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <dialog id="loginDialog">
+    <form method="dialog" class="dialog-card" id="loginForm">
+      <h2>Staff Sign In</h2>
+      <p class="dialog-description">Only Student Affairs staff can post and manage found items.</p>
+      <label>
+        University Email
+        <input type="email" name="email" required />
+      </label>
+      <label>
+        Password
+        <input type="password" name="password" required />
+      </label>
+      <div class="dialog-actions">
+        <button value="cancel" class="secondary">Cancel</button>
+        <button type="submit" class="primary">Sign In</button>
+      </div>
+      <p class="help-text">Default credentials: admin@cust.edu.pk / ChangeMe123!</p>
+      <p id="loginError" class="error-text" role="alert"></p>
+    </form>
+  </dialog>
+
+  <dialog id="claimDialog">
+    <form method="dialog" class="dialog-card" id="claimForm">
+      <h2>Claim Item</h2>
+      <p class="dialog-description">Provide accurate details so staff can verify ownership.</p>
+      <input type="hidden" name="itemId" />
+      <label>
+        Full Name
+        <input type="text" name="studentName" required />
+      </label>
+      <label>
+        University Email
+        <input type="email" name="studentEmail" required />
+      </label>
+      <label>
+        Claim Statement
+        <textarea name="statement" rows="4" placeholder="Describe how the item can be identified as yours" required></textarea>
+      </label>
+      <label class="file-upload">
+        Proof Image (optional)
+        <input type="file" name="proof" accept="image/*" />
+      </label>
+      <div class="dialog-actions">
+        <button value="cancel" class="secondary">Cancel</button>
+        <button type="submit" class="primary">Submit Claim</button>
+      </div>
+      <p id="claimMessage" class="success-text" role="status"></p>
+    </form>
+  </dialog>
+
+  <template id="itemTemplate">
+    <article class="item-card">
+      <div class="image-wrapper">
+        <img data-role="item-image" alt="" />
+        <span class="badge" data-role="statusBadge"></span>
+      </div>
+      <div class="item-body">
+        <h3 data-role="itemTitle"></h3>
+        <p class="category" data-role="itemCategory"></p>
+        <p data-role="itemDescription"></p>
+        <p class="meta" data-role="itemMeta"></p>
+        <div class="item-actions">
+          <button class="secondary" data-role="claimButton">Submit Claim</button>
+          <button class="danger hidden" data-role="deleteButton">Delete</button>
+        </div>
+      </div>
+    </article>
+  </template>
+
+  <template id="claimTemplate">
+    <article class="claim-card">
+      <header>
+        <h4 data-role="claimItem"></h4>
+        <span class="status" data-role="claimStatus"></span>
+      </header>
+      <p class="claimant" data-role="claimant"></p>
+      <p class="statement" data-role="statement"></p>
+      <div class="claim-actions">
+        <button class="primary" data-role="approve">Approve</button>
+        <button class="secondary" data-role="markReturned">Mark Returned</button>
+        <button class="danger" data-role="reject">Reject</button>
+      </div>
+      <details data-role="proofBlock" class="proof">
+        <summary>View submitted proof</summary>
+        <img data-role="proofImage" alt="Proof image" />
+      </details>
+      <textarea data-role="decisionNotes" rows="2" placeholder="Decision notes"></textarea>
+    </article>
+  </template>
+
+  <script src="/app.js" type="module"></script>
+</body>
+</html>
