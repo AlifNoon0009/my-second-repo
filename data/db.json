@@ -1,0 +1,17 @@
+{
+  "users": [
+    {
+      "id": "67cb8b68-323d-4b42-92d9-c81a11442a77",
+      "email": "admin@cust.edu.pk",
+      "fullName": "Default Administrator",
+      "role": "staff",
+      "passwordSalt": "5493b7b3d72963d2b6eb4a85224071de",
+      "passwordHash": "92e42b08578099454b5366da0a8eb29384607f523565e6b52643880de7a67bab3a5396f790a2164d135b26db1aae8a2a8895595aeda6ac1aaf5e0f2ba098e1a7",
+      "createdAt": "2025-11-03T07:12:03.153Z"
+    }
+  ],
+  "items": [],
+  "claims": [],
+  "auditLogs": [],
+  "notifications": []
+}

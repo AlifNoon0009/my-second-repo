@@ -1,0 +1,17 @@
+{
+  "name": "cust-lost-found",
+  "version": "1.0.0",
+  "description": "C.U.S.T Lost and Found Management System",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js"
+  },
+  "keywords": [
+    "lost-and-found",
+    "cust",
+    "student-affairs"
+  ],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs"
+}

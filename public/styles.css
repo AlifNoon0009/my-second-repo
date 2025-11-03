@@ -1,0 +1,431 @@
+:root {
+  color-scheme: light dark;
+  --bg: #f5f7fa;
+  --surface: #ffffff;
+  --surface-alt: #f0f4ff;
+  --border: #d7dce5;
+  --primary: #1f4aa8;
+  --primary-accent: #5170d7;
+  --secondary: #f1f3f9;
+  --text: #1e2740;
+  --muted: #637088;
+  --success: #1d9a6c;
+  --danger: #c53b3b;
+  font-family: 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, 'Helvetica Neue', sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: linear-gradient(180deg, rgba(227, 236, 255, 0.8) 0%, rgba(245, 247, 250, 1) 100%);
+  color: var(--text);
+}
+
+.app-header {
+  padding: 1rem 2rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: var(--surface);
+  box-shadow: 0 10px 35px rgba(31, 74, 168, 0.08);
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.branding {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.logo {
+  width: 60px;
+  height: 60px;
+  object-fit: contain;
+}
+
+.tagline {
+  margin: 0;
+  font-weight: 500;
+  color: var(--muted);
+}
+
+.header-actions button + button {
+  margin-left: 0.5rem;
+}
+
+main {
+  padding: 1.5rem;
+  max-width: 1200px;
+  margin: 0 auto 4rem;
+}
+
+.hero {
+  background: var(--surface);
+  padding: 2rem;
+  border-radius: 24px;
+  box-shadow: 0 30px 60px rgba(31, 74, 168, 0.12);
+  margin-bottom: 2rem;
+}
+
+.status-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 1rem;
+  margin-top: 1.5rem;
+}
+
+.status-card {
+  background: var(--surface-alt);
+  padding: 1rem;
+  border-radius: 16px;
+  border: 1px solid var(--border);
+}
+
+.filters {
+  background: var(--surface);
+  border-radius: 18px;
+  padding: 1.5rem;
+  margin-bottom: 2rem;
+  border: 1px solid var(--border);
+}
+
+.filter-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 1rem;
+}
+
+label {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  font-size: 0.95rem;
+}
+
+input,
+select,
+textarea {
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 0.65rem;
+  font: inherit;
+  background: #fff;
+}
+
+textarea {
+  resize: vertical;
+}
+
+button {
+  border: none;
+  border-radius: 12px;
+  padding: 0.65rem 1.2rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+button:active {
+  transform: scale(0.98);
+}
+
+.primary {
+  background: var(--primary);
+  color: #fff;
+  box-shadow: 0 8px 20px rgba(31, 74, 168, 0.25);
+}
+
+.primary:hover {
+  background: var(--primary-accent);
+}
+
+.secondary {
+  background: var(--secondary);
+  color: var(--text);
+}
+
+.danger {
+  background: rgba(197, 59, 59, 0.1);
+  color: var(--danger);
+}
+
+.hidden {
+  display: none !important;
+}
+
+.items-section {
+  background: transparent;
+}
+
+.section-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1rem;
+}
+
+.items-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 1.5rem;
+}
+
+.item-card {
+  background: var(--surface);
+  border-radius: 18px;
+  box-shadow: 0 20px 45px rgba(31, 74, 168, 0.1);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  border: 1px solid rgba(31, 74, 168, 0.08);
+}
+
+.image-wrapper {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+}
+
+.image-wrapper img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.badge {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  background: rgba(0, 0, 0, 0.55);
+  color: #fff;
+  padding: 0.3rem 0.75rem;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+
+.item-body {
+  padding: 1.2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.item-body h3 {
+  margin: 0;
+}
+
+.item-body p {
+  margin: 0;
+  color: var(--muted);
+}
+
+.item-body .meta {
+  font-size: 0.85rem;
+}
+
+.item-actions {
+  display: flex;
+  gap: 0.5rem;
+  margin-top: auto;
+}
+
+.empty-state {
+  text-align: center;
+  margin-top: 2rem;
+  color: var(--muted);
+}
+
+.admin-panel {
+  margin-top: 3rem;
+  background: var(--surface);
+  border-radius: 24px;
+  box-shadow: 0 35px 65px rgba(31, 74, 168, 0.15);
+  border: 1px solid rgba(31, 74, 168, 0.12);
+  padding: 2rem;
+}
+
+.panel-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1.5rem;
+}
+
+.panel-body {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 1.5rem;
+}
+
+.stacked-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.radio {
+  flex-direction: row;
+  gap: 0.5rem;
+  align-items: center;
+}
+
+.file-upload input[type="file"] {
+  border: 1px dashed var(--border);
+  padding: 1rem;
+}
+
+.claims-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  max-height: 480px;
+  overflow-y: auto;
+  padding-right: 0.5rem;
+}
+
+.claim-card {
+  background: var(--surface-alt);
+  border-radius: 16px;
+  padding: 1rem;
+  border: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.claim-card header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+}
+
+.claim-card .status {
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.claim-card .claim-actions {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.claim-card details {
+  background: #fff;
+  border-radius: 12px;
+  padding: 0.5rem 0.75rem;
+  border: 1px solid var(--border);
+}
+
+.claim-card details img {
+  max-width: 100%;
+  margin-top: 0.5rem;
+  border-radius: 12px;
+}
+
+.audit-block {
+  background: var(--surface-alt);
+  border-radius: 16px;
+  padding: 1rem;
+  border: 1px solid var(--border);
+}
+
+.audit-block ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  max-height: 220px;
+  overflow-y: auto;
+}
+
+.audit-block li {
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+
+.icon-button {
+  background: transparent;
+  border: none;
+  font-size: 1.5rem;
+}
+
+.dialog-card {
+  border: none;
+  border-radius: 20px;
+  padding: 2rem;
+  background: var(--surface);
+  box-shadow: 0 35px 80px rgba(31, 74, 168, 0.2);
+  min-width: 320px;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.dialog-card .dialog-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.75rem;
+}
+
+.help-text {
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+.error-text {
+  color: var(--danger);
+  min-height: 1.2rem;
+}
+
+.success-text {
+  color: var(--success);
+  min-height: 1.2rem;
+}
+
+.badge.status-available {
+  background: rgba(29, 154, 108, 0.9);
+}
+
+.badge.status-claimed_pending {
+  background: rgba(246, 170, 28, 0.9);
+}
+
+.badge.status-returned {
+  background: rgba(31, 74, 168, 0.9);
+}
+
+.badge.status-archived {
+  background: rgba(100, 102, 112, 0.9);
+}
+
+.image-wrapper img.blurred {
+  filter: blur(12px);
+}
+
+@media (max-width: 768px) {
+  .app-header {
+    flex-direction: column;
+    gap: 1rem;
+    align-items: flex-start;
+  }
+
+  main {
+    padding: 1rem;
+  }
+
+  .dialog-card {
+    min-width: unset;
+    width: min(420px, 90vw);
+  }
+}
