@@ -1,0 +1,53 @@
+:root {
+  --primary: #0d6efd;
+  --accent: #6610f2;
+  --light-bg: #f8f9fa;
+}
+
+body {
+  font-family: "Inter", "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  background-color: var(--light-bg);
+  color: #212529;
+  scroll-behavior: smooth;
+}
+
+header {
+  background: linear-gradient(180deg, rgba(13, 110, 253, 0.08), #ffffff 80%);
+}
+
+.navbar-brand {
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+.card-title {
+  font-weight: 600;
+}
+
+#add-event ul li i,
+#contact ul li i {
+  font-size: 1.15rem;
+}
+
+.event-search .form-control {
+  min-width: 280px;
+}
+
+.table thead th {
+  text-transform: uppercase;
+  font-size: 0.85rem;
+}
+
+.badge-status {
+  font-size: 0.75rem;
+}
+
+footer {
+  letter-spacing: 0.03em;
+}
+
+@media (max-width: 768px) {
+  .event-search .form-control {
+    min-width: auto;
+  }
+}
