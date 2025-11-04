@@ -1,10 +1,12 @@
 (function ($) {
   const STORAGE_KEY = "mehfil-manager-events";
-  const filters = {
+  const DEFAULT_FILTERS = {
     text: "",
     category: "all",
     status: "all",
   };
+  let filters = { ...DEFAULT_FILTERS };
+  let highlightEventId = null;
 
   const DATE_FORMATTER = new Intl.DateTimeFormat("en-PK", {
     weekday: "short",
@@ -260,6 +262,13 @@
     return true;
   }
 
+  function resetFiltersToDefaults() {
+    filters = { ...DEFAULT_FILTERS };
+    $("#event-search").val("");
+    $("#category-filter").val("all");
+    $("#status-filter").val("all");
+  }
+
   function renderEvents() {
     const $tbody = $("#events-body");
     const $emptyRow = $("#no-events-row");
@@ -322,6 +331,23 @@
     });
 
     updateDashboardStats();
+
+    if (highlightEventId) {
+      const $highlightedRow = $tbody.find(`tr[data-id="${highlightEventId}"]`);
+      if ($highlightedRow.length) {
+        const rowElement = $highlightedRow.get(0);
+        $highlightedRow.addClass("row-flash");
+        if (rowElement && typeof rowElement.scrollIntoView === "function") {
+          rowElement.scrollIntoView({ behavior: "smooth", block: "center" });
+        }
+
+        setTimeout(() => {
+          $highlightedRow.removeClass("row-flash");
+        }, 2400);
+      }
+
+      highlightEventId = null;
+    }
   }
 
   function resetForm($form) {
@@ -414,6 +440,8 @@
 
       events.push(newEvent);
       persistEvents();
+      highlightEventId = newEvent.id;
+      resetFiltersToDefaults();
       renderEvents();
       resetForm($form);
       showToast("Event added successfully!", "success");
@@ -470,13 +498,6 @@
     $("#year").text(new Date().getFullYear());
   }
 
-  function setMinDate() {
-    const today = new Date();
-    const tzOffset = today.getTimezoneOffset() * 60000;
-    const localISODate = new Date(today.getTime() - tzOffset).toISOString().split("T")[0];
-    $("#event-date").attr("min", localISODate);
-  }
-
   $(function () {
     initStorage();
     events = loadEvents();
@@ -486,7 +507,6 @@
     initFilters();
     initRowActions();
     initYear();
-    setMinDate();
     renderEvents();
   });
 })(jQuery);

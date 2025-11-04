@@ -257,6 +257,24 @@ select.form-select:focus {
   border-radius: 999px;
 }
 
+.table tbody tr.row-flash {
+  animation: rowFlash 2.4s ease-out forwards;
+  position: relative;
+  z-index: 1;
+}
+
+@keyframes rowFlash {
+  0% {
+    background-color: rgba(3, 123, 67, 0.14);
+    box-shadow: 0 0 0 0 rgba(3, 123, 67, 0.18);
+  }
+
+  100% {
+    background-color: transparent;
+    box-shadow: none;
+  }
+}
+
 @media (max-width: 991.98px) {
   body {
     padding-top: 4rem;
