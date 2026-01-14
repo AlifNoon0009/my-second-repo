@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Build My Rig</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="orb orb--one"></div>
+    <div class="orb orb--two"></div>
+    <header class="hero">
+      <nav class="hero__nav">
+        <div class="hero__brand">Build<span>MyRig</span></div>
+        <button class="hero__cta">Get Started</button>
+      </nav>
+      <div class="hero__content">
+        <div class="hero__text">
+          <span class="hero__eyebrow">Next-gen configurator</span>
+          <h1 class="hero__title">Design your dream PC with cinematic ease.</h1>
+          <p class="hero__subtitle">
+            Our guided builder helps you craft a performance machine through
+            curated parts, crystal-clear comparisons, and responsive feedback.
+          </p>
+          <a class="hero__scroll" href="#builder">Scroll to configure</a>
+        </div>
+        <div class="hero__visual">
+          <div class="chip-stack">
+            <div class="chip-stack__chip">AI Ready</div>
+            <div class="chip-stack__chip chip-stack__chip--mid">Ultra Silent</div>
+            <div class="chip-stack__chip chip-stack__chip--low">RTX Power</div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main id="builder" class="builder">
+      <section class="builder__card">
+        <header class="builder__header">
+          <span class="builder__step-label">Step <span id="step-number">01</span> · Guided Selection</span>
+          <h2 class="builder__title" id="step-title">Choose your processor</h2>
+          <p class="builder__description" id="step-description">
+            Pick the CPU that matches your workflow—from streaming to AAA
+            gaming, we have the perfect match ready.
+          </p>
+          <div class="builder__progress">
+            <div class="builder__progress-bar" id="progress-bar"></div>
+          </div>
+        </header>
+
+        <div class="builder__options" id="options-grid"></div>
+
+        <footer class="builder__footer">
+          <button class="builder__button builder__button--ghost" id="prev-button">
+            <span>Back</span>
+          </button>
+          <button class="builder__button" id="next-button">
+            <span>Next</span>
+          </button>
+        </footer>
+      </section>
+
+      <aside class="summary">
+        <h3 class="summary__title">Your build</h3>
+        <ul class="summary__list" id="summary-list"></ul>
+        <div class="summary__total">
+          <span>Total investment</span>
+          <strong id="summary-total">$0</strong>
+        </div>
+      </aside>
+    </main>
+
+    <footer class="footer">
+      <p>Built for enthusiasts. Crafted for visionaries. Engineered by you.</p>
+    </footer>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+    <script src="app.js"></script>
+  </body>
+</html>
