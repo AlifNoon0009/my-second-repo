@@ -1,0 +1,313 @@
+:root {
+  --heritage-green: #0f5132;
+  --heritage-green-dark: #0a3622;
+  --heritage-green-light: #cde6d5;
+  --gold: #d6a419;
+  --soft-gold: rgba(214, 164, 25, 0.12);
+  --deep-navy: #101725;
+  --body-bg: #f5f7fa;
+  --card-shadow: 0 20px 45px rgba(16, 23, 37, 0.08);
+  --transition: all 0.3s ease;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "Poppins", "Inter", "Segoe UI", sans-serif;
+  background-color: var(--body-bg);
+  color: var(--deep-navy);
+  scroll-behavior: smooth;
+  padding-top: 4.5rem;
+}
+
+h1,
+.h1,
+.section-heading {
+  font-family: "Baloo 2", "Poppins", cursive;
+}
+
+.navbar.bg-heritage {
+  background: linear-gradient(135deg, var(--heritage-green-dark), var(--heritage-green));
+  backdrop-filter: blur(6px);
+}
+
+.navbar .nav-link {
+  color: rgba(255, 255, 255, 0.85);
+  font-weight: 500;
+  transition: var(--transition);
+}
+
+.navbar .nav-link:hover,
+.navbar .nav-link:focus,
+.navbar .nav-link.active {
+  color: #fff;
+}
+
+.brand-mark {
+  font-weight: 700;
+  padding: 0.15rem 0.75rem;
+  background: rgba(255, 255, 255, 0.12);
+  border-radius: 999px;
+  margin-right: 0.35rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  font-size: 0.75rem;
+}
+
+.hero-section {
+  background: radial-gradient(circle at top left, rgba(214, 164, 25, 0.25), transparent 55%),
+    linear-gradient(135deg, rgba(15, 81, 50, 0.85), rgba(10, 54, 34, 0.85));
+  color: #fff;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero-section::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg width='160' height='160' viewBox='0 0 160 160' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M0 80L80 0l80 80-80 80z' fill='none' stroke='rgba(255,255,255,0.08)' stroke-width='1.5'/%3E%3C/svg%3E");
+  opacity: 0.4;
+  pointer-events: none;
+}
+
+.hero-section > .container {
+  position: relative;
+  z-index: 1;
+}
+
+.glass-card {
+  background: rgba(255, 255, 255, 0.12);
+  backdrop-filter: blur(10px);
+  border-radius: 1.5rem;
+  box-shadow: var(--card-shadow);
+}
+
+.stat-card {
+  background: rgba(255, 255, 255, 0.12);
+  border-radius: 1rem;
+  padding: 1.1rem 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  color: #fff;
+  min-height: 115px;
+}
+
+.stat-label {
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  opacity: 0.65;
+}
+
+.stat-value {
+  font-size: 2.1rem;
+  font-weight: 700;
+}
+
+.feature-list h6 {
+  font-weight: 600;
+}
+
+.feature-icon {
+  width: 3rem;
+  height: 3rem;
+  border-radius: 1rem;
+  display: grid;
+  place-items: center;
+  font-size: 1.35rem;
+}
+
+.bg-soft-gold {
+  background: var(--soft-gold);
+}
+
+.text-gold {
+  color: var(--gold) !important;
+}
+
+.card {
+  border-radius: 1.5rem;
+  box-shadow: var(--card-shadow);
+}
+
+.btn-gradient {
+  background: linear-gradient(135deg, var(--gold), #f4ce65);
+  border: none;
+  color: #000;
+  font-weight: 600;
+  padding: 0.85rem 1.5rem;
+  border-radius: 999px;
+  transition: var(--transition);
+}
+
+.btn-gradient:hover,
+.btn-gradient:focus {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 30px rgba(214, 164, 25, 0.35);
+  color: #000;
+}
+
+.table {
+  border-radius: 1.25rem;
+  overflow: hidden;
+  background: #fff;
+}
+
+.table-heritage {
+  background: linear-gradient(135deg, var(--heritage-green), var(--heritage-green-dark));
+  color: #fff;
+  border: none;
+}
+
+.table thead th {
+  text-transform: uppercase;
+  font-size: 0.78rem;
+  letter-spacing: 0.08em;
+  border: none;
+}
+
+.table tbody tr td {
+  vertical-align: middle;
+}
+
+.table tbody tr:hover {
+  background: rgba(15, 81, 50, 0.06);
+}
+
+.badge-category {
+  background: rgba(15, 81, 50, 0.12);
+  color: var(--heritage-green-dark);
+  font-size: 0.7rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  border-radius: 999px;
+  padding: 0.25rem 0.6rem;
+  letter-spacing: 0.05em;
+}
+
+.badge-status {
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.btn-outline-heritage {
+  border-color: rgba(15, 81, 50, 0.3);
+  color: var(--heritage-green-dark);
+  border-radius: 999px;
+  font-weight: 600;
+}
+
+.btn-outline-heritage:hover,
+.btn-outline-heritage:focus {
+  background: rgba(15, 81, 50, 0.08);
+  border-color: rgba(15, 81, 50, 0.6);
+  color: var(--heritage-green-dark);
+}
+
+.contact-card {
+  border: 1px solid rgba(15, 81, 50, 0.08);
+}
+
+.contact-icon {
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 0.75rem;
+  display: grid;
+  place-items: center;
+  background: var(--soft-gold);
+  color: var(--gold);
+  font-size: 1.15rem;
+}
+
+.footer-gradient {
+  background: linear-gradient(135deg, var(--heritage-green-dark), #061b12);
+}
+
+.toast-container .toast {
+  box-shadow: var(--card-shadow);
+  border-radius: 1rem;
+  overflow: hidden;
+}
+
+input.form-control,
+textarea.form-control,
+select.form-select {
+  border-radius: 1rem;
+  padding: 0.75rem 1rem;
+}
+
+input.form-control:focus,
+textarea.form-control:focus,
+select.form-select:focus {
+  border-color: var(--heritage-green);
+  box-shadow: 0 0 0 0.2rem rgba(15, 81, 50, 0.18);
+}
+
+#events-table td .btn-group {
+  gap: 0.5rem;
+}
+
+#events-table td .btn-group .btn {
+  border-radius: 999px;
+}
+
+.table tbody tr.row-flash {
+  animation: rowFlash 2.4s ease-out forwards;
+  position: relative;
+  z-index: 1;
+}
+
+@keyframes rowFlash {
+  0% {
+    background-color: rgba(3, 123, 67, 0.14);
+    box-shadow: 0 0 0 0 rgba(3, 123, 67, 0.18);
+  }
+
+  100% {
+    background-color: transparent;
+    box-shadow: none;
+  }
+}
+
+@media (max-width: 991.98px) {
+  body {
+    padding-top: 4rem;
+  }
+
+  .navbar .btn {
+    margin-top: 0.75rem;
+  }
+
+  .glass-card {
+    margin-top: 2rem;
+  }
+}
+
+@media (max-width: 767.98px) {
+  .stat-card {
+    min-height: 100px;
+  }
+
+  .table-responsive {
+    border-radius: 1.25rem;
+    box-shadow: var(--card-shadow);
+  }
+
+  .table {
+    border-radius: 0;
+    box-shadow: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
